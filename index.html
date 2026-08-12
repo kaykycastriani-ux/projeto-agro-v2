@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroFácil - Portal do Produtor Rural</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-banner">
+            <div class="banner-top">
+                <div class="brand">
+                    <i class="fa-solid fa-seedling logo-icon"></i>
+                    <h2>AgroFácil <span>Regente Feijó & Região</span></h2>
+                </div>
+            </div>
+
+            <div class="banner-bottom">
+                <div class="badge-agro">
+                    <i class="fa-solid fa-chart-line"></i> Inovação no Campo
+                </div>
+                <h3>Transformando a Pecuária do Pequeno Produtor</h3>
+                <p>Manejo de pastagens, cálculo de ração, defensivos e cotações em tempo real em um só lugar.</p>
+            </div>
+        </div>
+
+        <div class="login-form-container">
+            <div class="form-header">
+                <h2>Acesse o Sistema </h2>
+                <p>Digite suas credenciais para gerenciar seu sítio.</p>
+            </div>
+
+            <form class="login-form" id="formLogin" onsubmit="realizarLogin(event)">
+                <div class="input-box">
+                    <label for="email"><i class="fa-solid fa-user-check"></i> E-mail ou CPF</label>
+                    <input type="email" id="email" placeholder="produtor@email.com" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="senha"><i class="fa-solid fa-lock"></i> Senha de Acesso</label>
+                    <input type="password" id="senha" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-actions">
+                    <label class="remember">
+                        <input type="checkbox"> Manter conectado
+                    </label>
+                    <a href="#" class="forgot-pass">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Entrar no Painel Agro <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+
+                <div class="divider">
+                    <span>OU</span>
+                </div>
+
+                <button type="button" class="btn-register">
+                    <i class="fa-solid fa-user-plus"></i> Cadastrar Meu Sítio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function realizarLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            
+            // Salva o e-mail no navegador
+            localStorage.setItem('usuarioLogado', email);
+
+            // Animação no botão
+            const btn = document.querySelector('.btn-login');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Entrando...';
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 800);
+        }
+    </script>
+</body>
+</html>
